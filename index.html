@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#faf6e9" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'"
+    />
+    <title>세칸삐삐 · 안부 세 통을 한 링크에</title>
+    <meta
+      name="description"
+      content="숫자 버튼 세 개에 한 통씩 안부를 담아 건네세요. 가입 없이 링크로 보내고, 받은 글은 한 장의 그림으로 간직할 수 있어요."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:title" content="세칸삐삐" />
+    <meta property="og:description" content="1, 2, 3번 버튼을 누르면 안부가 한 통씩 열려요." />
+    <meta property="og:image" content="https://hyunsikparker.github.io/three-beeps/preview.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="숫자 버튼 세 개와 초록색 액정이 달린 다홍색 세칸삐삐" />
+    <link rel="icon" href="pager.svg" type="image/svg+xml" />
+    <link rel="preload" href="fonts/Galmuri11.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="pager.css" />
+    <script src="notes.js" defer></script>
+    <script src="pager.js" defer></script>
+  </head>
+  <body>
+    <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none">
+      <defs>
+        <symbol id="i-pen" viewBox="0 0 24 24">
+          <path d="m16 4 4 4M4 20l1-5L17 3a2 2 0 0 1 3 0l1 1a2 2 0 0 1 0 3L9 19l-5 1Zm9 0h8" />
+        </symbol>
+        <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7" /></symbol>
+        <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7" /></symbol>
+        <symbol id="i-off" viewBox="0 0 24 24">
+          <path d="M3 9h4l5-5v16l-5-5H3ZM17 9l5 6m0-6-5 6" />
+        </symbol>
+        <symbol id="i-on" viewBox="0 0 24 24">
+          <path d="M3 9h4l5-5v16l-5-5H3ZM16 8q4 4 0 8m3-11q6 7 0 14" />
+        </symbol>
+        <symbol id="i-help" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M9 9a3 3 0 0 1 6 0c0 2-3 2-3 4m0 3v.2" />
+        </symbol>
+        <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5" /></symbol>
+        <symbol id="i-save" viewBox="0 0 24 24">
+          <path d="M12 3v12M7 10l5 5 5-5M4 16v4h16v-4" />
+        </symbol>
+        <symbol id="i-link" viewBox="0 0 24 24">
+          <path d="m10 14 4-4m-6 1-3 3a4.2 4.2 0 0 0 6 6l3-3m-4-10 3-3a4.2 4.2 0 0 1 6 6l-3 3" />
+        </symbol>
+        <symbol id="i-share" viewBox="0 0 24 24">
+          <path d="M12 14V3M7 8l5-5 5 5M6 11H4v10h16V11h-2" />
+        </symbol>
+        <symbol id="i-next" viewBox="0 0 24 24">
+          <path d="M4 10a8 8 0 0 1 14-3l2 2M20 4v5h-5M20 14a8 8 0 0 1-14 3l-2-2M4 20v-5h5" />
+        </symbol>
+      </defs>
+    </svg>
+    <header class="bar">
+      <button class="nav back" id="back" hidden>
+        <svg><use href="#i-back" /></svg><span>돌아가기</span>
+      </button>
+      <div class="tools">
+        <button class="nav" id="large" aria-haspopup="dialog">
+          <span aria-hidden="true" class="aa">가</span>큰 글씨
+        </button>
+        <button class="nav" id="sound" aria-pressed="false">
+          <svg><use id="sound-mark" href="#i-off" /></svg><span>소리 끔</span>
+        </button>
+        <button class="nav" id="help">
+          <svg><use href="#i-help" /></svg>사용법
+        </button>
+      </div>
+    </header>
+    <main id="app" data-view="sample">
+      <div class="layout">
+        <section class="intro" aria-label="세칸삐삐">
+          <h1 tabindex="-1" id="title">
+            <span class="title-text">세칸삐삐</span
+            ><svg class="signal" viewBox="0 0 54 44" aria-hidden="true">
+              <path d="M4 24V4h8v20ZM20 31l-5-5L33 8l5 5ZM26 43v-8h23v8Z" />
+            </svg>
+          </h1>
+          <p id="lead">버튼 세 개에 한 통씩,<br />짧은 안부를 담아 보내세요.</p>
+          <p class="error" role="alert" id="bad-link" hidden>
+            링크가 온전하지 않아 안부를 열 수 없어요. 보낸 분에게 링크 전체를 다시 받아 보세요.
+          </p>
+        </section>
+        <section class="device-wrap" aria-label="삐삐">
+          <div class="pager" id="pager" data-shell="tomato">
+            <div class="lap" aria-hidden="true"></div>
+            <svg class="charm" viewBox="0 0 141 192" aria-hidden="true">
+              <defs>
+                <linearGradient id="chrome" x1="0" x2="1" y1="0" y2=".25">
+                  <stop stop-color="#626060" />
+                  <stop offset=".22" stop-color="#eae8db" />
+                  <stop offset=".5" stop-color="#aaa8a1" />
+                  <stop offset=".73" stop-color="#fff9ef" />
+                  <stop offset="1" stop-color="#575952" />
+                </linearGradient>
+                <linearGradient id="sweet" x1="0" x2=".25" y1="0" y2="1">
+                  <stop stop-color="#ffe891" />
+                  <stop offset=".5" stop-color="#ffcf40" />
+                  <stop offset="1" stop-color="#fda624" />
+                </linearGradient>
+                <path id="star" d="M3-40 16-15 42-10 22 9 26 38 1 24-25 37-20 8-41-13-13-16Z" />
+              </defs>
+              <g fill="none" stroke-linecap="round">
+                <path
+                  d="M129 18Q78-10 44 76M119 27Q98 17 50 80"
+                  stroke="#262534"
+                  stroke-width="5.8"
+                />
+                <path d="M126 17Q78-9 44 76M119 25Q95 17 50 79" stroke="#726e61" stroke-width="1.4" />
+                <path d="m45 79-5 12" stroke="#5f5445" stroke-width="14" />
+                <path d="m45 79-5 12" stroke="url(#chrome)" stroke-width="12" />
+                <circle cx="40" cy="104" r="12" stroke="#645337" stroke-width="7" />
+                <circle cx="40" cy="104" r="12" stroke="url(#chrome)" stroke-width="5" />
+              </g>
+              <g transform="translate(56 143) rotate(-18)" stroke-linejoin="round">
+                <use href="#star" y="4" fill="#cb7622" stroke="#914a15" stroke-width="6" />
+                <use href="#star" fill="url(#sweet)" stroke="#b5741d" stroke-width="5" />
+                <use href="#star" fill="none" stroke="#ffedab" stroke-width="2.4" />
+                <circle cx="2" cy="-26" r="4.1" fill="#a56d32" />
+                <path d="M3-26 1-41" stroke="url(#chrome)" stroke-linecap="round" stroke-width="5" />
+                <path
+                  d="M-9-8v9M10-8v9M-6 6q7 9 13-1"
+                  fill="none"
+                  stroke="#553626"
+                  stroke-width="4.5"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M-29-9h13"
+                  fill="none"
+                  stroke="#fff4bb"
+                  stroke-width="4"
+                  stroke-linecap="round"
+                />
+              </g>
+            </svg>
+            <div class="case">
+              <div class="rim"></div>
+              <div class="brand" aria-hidden="true">
+                <i class="lamp"></i><b>세칸</b> <span class="model">BP · 03</span
+                ><i class="speaker"></i>
+              </div>
+              <div class="bezel">
+                <div class="glass">
+                  <div class="lcd">
+                    <div class="status">
+                      <svg viewBox="0 0 20 16" class="reception" aria-hidden="true">
+                        <path d="M0 10h3v6H0zM5 7h3v9H5zM10 4h3v12h-3zM15 1h3v15h-3z" />
+                      </svg>
+                      <span id="at"></span>
+                      <span id="which"></span>
+                      <div class="stamps" id="stamps" aria-hidden="true"></div>
+                    </div>
+                    <div class="readout">
+                      <canvas id="letters" aria-hidden="true" width="1092" height="285"></canvas>
+                    </div>
+                    <div class="status bottom"><span id="owner"></span><span id="mark"></span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="button-well" role="group" aria-label="안부 열기">
+                <button type="button" class="key" data-slot="0" aria-pressed="true">
+                  <span>1</span>
+                </button>
+                <button type="button" class="key" data-slot="1" aria-pressed="false">
+                  <span>2</span>
+                </button>
+                <button type="button" class="key" data-slot="2" aria-pressed="false">
+                  <span>3</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <p class="visually-hidden" id="voice" aria-live="polite" aria-atomic="true"></p>
+          <p class="key-tip" id="tip">
+            <svg viewBox="0 0 50 35" aria-hidden="true">
+              <path d="M48 31Q6 35 6 3M1 13 6 2l10 8" /></svg
+            ><span>숫자 버튼을 눌러 보세요</span>
+          </p>
+        </section>
+        <div class="actions" id="reader">
+          <button type="button" class="primary" id="compose">
+            <svg><use href="#i-pen" /></svg><span>내 삐삐 만들기</span>
+          </button>
+          <button type="button" class="text-action" id="example">
+            <svg><use href="#i-next" /></svg>다른 예시 읽기
+          </button>
+          <button type="button" class="text-action" id="keep" hidden>
+            <svg><use href="#i-save" /></svg>세 통을 그림으로 저장
+          </button>
+        </div>
+        <form id="composer" hidden novalidate autocomplete="off">
+          <h2 tabindex="-1" id="edit-title">안부 쓰기</h2>
+          <div class="names">
+            <label for="to"
+              >받는 사람 <small>선택</small
+              ><input id="to" placeholder="별명" maxlength="60" spellcheck="false"
+            /></label>
+            <label for="from"
+              >보내는 사람 <small>선택</small
+              ><input id="from" placeholder="내 이름" maxlength="60" spellcheck="false"
+            /></label>
+          </div>
+          <div id="slots"></div>
+          <fieldset>
+            <legend>삐삐 색</legend>
+            <div id="swatches"></div>
+          </fieldset>
+          <p id="feedback" role="alert" class="error" hidden></p>
+          <button class="primary" type="submit">
+            <svg><use href="#i-link" /></svg>링크 만들기
+          </button>
+          <p class="hint">세 통 모두 링크에 담겨요. 링크를 아는 사람은 누구나 읽을 수 있어요.</p>
+        </form>
+        <div id="outbox" hidden class="actions">
+          <div class="sharing">
+            <button type="button" class="primary" id="copy">
+              <svg><use href="#i-link" /></svg><span>링크 복사</span>
+            </button>
+            <button type="button" id="share" class="alt" hidden>
+              <svg><use href="#i-share" /></svg>공유
+            </button>
+          </div>
+          <div id="manual" hidden>
+            <label for="manual-link">아래 링크를 길게 눌러 복사하세요.</label
+            ><input id="manual-link" type="text" readonly />
+          </div>
+          <button type="button" class="text-action" id="save">
+            <svg><use href="#i-save" /></svg>세 통을 그림으로 저장
+          </button>
+          <button type="button" class="text-action" id="another">
+            <svg><use href="#i-pen" /></svg>한 장 더 쓰기
+          </button>
+        </div>
+      </div>
+      <noscript>안부를 쓰고 읽으려면 브라우저에서 자바스크립트를 켜 주세요.</noscript>
+    </main>
+    <div role="status" aria-live="polite" id="notice"></div>
+    <dialog id="reading" aria-labelledby="reading-title">
+      <form method="dialog">
+        <button type="submit" class="nav" aria-label="닫기" autofocus>
+          <svg><use href="#i-close" /></svg>
+        </button>
+      </form>
+      <h2 id="reading-title">큰 글씨로 읽기</h2>
+      <div aria-live="polite" aria-atomic="true">
+        <p id="reading-who"></p>
+        <p id="reading-body"></p>
+        <p id="reading-foot"></p>
+      </div>
+      <div id="large-keys" role="group" aria-label="안부 선택">
+        <button type="button" aria-label="1 · 안부 읽기">1</button>
+        <button type="button" aria-label="2 · 안부 읽기">2</button>
+        <button type="button" aria-label="3 · 안부 읽기">3</button>
+      </div>
+    </dialog>
+    <dialog id="art" aria-labelledby="stamp-title">
+      <form method="dialog">
+        <button type="submit" class="nav" aria-label="닫기">
+          <svg><use href="#i-close" /></svg>
+        </button>
+      </form>
+      <h2 id="stamp-title">그림 고르기</h2>
+      <div id="art-choices"></div>
+    </dialog>
+    <dialog id="guide" aria-labelledby="help-title">
+      <form method="dialog">
+        <button type="submit" class="nav" aria-label="닫기" autofocus>
+          <svg><use href="#i-close" /></svg>
+        </button>
+      </form>
+      <h2 id="help-title">삐삐 사용법</h2>
+      <dl>
+        <dt>안부 읽기</dt>
+        <dd>
+          삐삐의 숫자 버튼을 누르세요. 글이 작으면 위쪽의 ‘큰 글씨’를 눌러 보세요. 키보드에서는 1, 2,
+          3이나 좌우 방향키로 읽을 수 있어요.
+        </dd>
+        <dt>안부 건네기</dt>
+        <dd>
+          글 옆 그림을 누르면 다른 그림을 고를 수 있어요. 세 칸을 다 쓰고 ‘링크 만들기’를 누르세요.
+          링크를 복사해 대화방에 붙여 넣으면 돼요.
+        </dd>
+        <dt>보내기 전에</dt>
+        <dd>
+          링크를 아는 사람은 누구나 글과 이름을 읽고 전달할 수 있어요. 한 번 보낸 링크는 거둬들일 수
+          없으니 비밀이나 개인정보는 적지 마세요.
+        </dd>
+        <dt>간직하기</dt>
+        <dd>
+          쓰던 글은 창을 닫거나 새로 고치면 사라져요. 완성한 삐삐는 링크를 복사하거나 세 통을 그림 한
+          장으로 저장해 두세요.
+        </dd>
+      </dl>
+      <p class="credits">
+        세칸삐삐 · OpenAI Codex로 만든 웹 도구<br />액정 글꼴:
+        <a href="fonts/LICENSE.txt" target="_blank" rel="noopener noreferrer"
+          >Galmuri11, 이민서 (OFL)</a
+        >
+      </p>
+    </dialog>
+  </body>
+</html>
