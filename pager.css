@@ -791,7 +791,7 @@ textarea {
   max-height: 180px;
 }
 ::placeholder {
-  color: #7c7c72;
+  color: #64645b;
   opacity: 1;
 }
 [aria-invalid="true"] {

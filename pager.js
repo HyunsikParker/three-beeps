@@ -469,12 +469,13 @@
     $("voice").textContent = [
       $("at").textContent,
       $("owner").textContent,
-      $("which").textContent,
+      unread ? "" : active + 1 + "번 안부",
       message,
       "그림: " + glyphs[stamp][0],
     ]
       .filter(Boolean)
-      .join(". ");
+      .map((s) => (/[.!?…。！？]$/u.test(s) ? s : s + "."))
+      .join(" ");
     if ($("reading").open && !unread) {
       $("reading-who").textContent = [$("at").textContent, d.from ? sender + " 보냄" : ""]
         .filter(Boolean)
